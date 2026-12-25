@@ -109,18 +109,16 @@ The score uses only information known at application time. Default outcome colum
 ### Main DAX measures
 
 ```dax
-Total Loans = COUNTROWS(loans_bi)
-Total Amount = SUM(loans_bi[amount])
-Defaults = SUM(loans_bi[default_ever])
+Total Loans = COUNTROWS('public loans_bi')
+Total Amount = SUM('public loans_bi'[amount])
+Defaults = SUM('public loans_bi'[default_ever])
 Default Rate % = DIVIDE([Defaults], [Total Loans])
-Avg Risk Score = AVERAGE(loans_bi[risk_score])
-Flagged Loans = CALCULATE([Total Loans], loans_bi[risk_score] >= 6)
+Avg Risk Score = AVERAGE('public loans_bi'[risk_score])
+Flagged Loans = CALCULATE([Total Loans], 'public loans_bi'[risk_score] >= 6)
 Flagged % of Apps = DIVIDE([Flagged Loans], [Total Loans])
-Default Rate in Flagged = DIVIDE(CALCULATE([Defaults], loans_bi[risk_score] >= 6), [Flagged Loans])
-Defaults Captured % = DIVIDE(CALCULATE([Defaults], loans_bi[risk_score] >= 6), [Defaults])
+Default Rate in Flagged = DIVIDE(CALCULATE([Defaults], 'public loans_bi'[risk_score] >= 6), [Flagged Loans])
+Defaults Captured % = DIVIDE(CALCULATE([Defaults], 'public loans_bi'[risk_score] >= 6), [Defaults])
 Lift = DIVIDE([Default Rate in Flagged], [Default Rate %])
-```
-
 ## 7. Repository structure
 
 ```
