@@ -143,6 +143,20 @@ loan-default-risk-analysis/
 3. Run the SQL file. It creates the `loans_scored` view (risk score) and the `loans_bi` view (bands and risk tiers) used by Power BI.
 4. Open `powerbi/loan_default_dashboard.pbix` and update the data source (**Transform data > Data source settings**) to your PostgreSQL server and database, then refresh.
 
+### Recommendations for the credit team
+
+1. **Send applications with a risk score of 6 or more to manual review.** This covers 11.7% of applications, the default rate inside the flagged group is 27.4% (against 11.0% overall), and it catches 29.3% of all defaults, a 2.5x lift over reviewing at random.
+
+2. **Choose the threshold by review capacity.** Score 5 or more reviews 16.7% of applications and catches 37.3% of defaults. Score 8 or more reviews only 5.2% and catches 16.5%, with a 34.7% default rate in the flagged group.
+
+3. **Treat DTI above 50% as a priority trigger.** These borrowers default at about 27%, against about 8% for DTI below 20%. This is the strongest single signal in the data. Consider extra checks for this group, such as income verification or a lower approved amount.
+
+4. **Do not judge risk by income alone.** Within the same DTI band, income changed the default rate very little. Look at DTI, utilisation and past delinquencies together.
+
+5. **Use the score for review, not for automatic rejection.** About 73% of flagged loans (3,183 of 4,370) did not default. Rejecting every flagged loan would lower the default rate from 11.0% to about 8.8%, but it would also turn away thousands of good customers. The credit team should approve the good ones and decline only the genuinely risky ones.
+
+6. **Validate before relying on it.** Test the score on new, out-of-time data, run a small pilot, track default rates by cohort every month, and recalibrate the weights when performance drifts.
+
 ## 9. Limitations
 
 - The data is a **sample** of two origination months, so cohorts differ in seasoning. `default_ever` can look higher for older cohorts.
